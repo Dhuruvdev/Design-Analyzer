@@ -1,18 +1,25 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+export const profiles = pgTable("profiles", {
+  id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+  displayName: text("display_name").notNull(),
+  avatarUrl: text("avatar_url").notNull(),
+  backgroundUrl: text("background_url").notNull(),
+  socialLinks: jsonb("social_links").$type<{ platform: string; url: string }[]>().notNull(),
+  viewCount: integer("view_count").default(0),
+  customStatus: text("custom_status"), // For the "User Not found" message
+  musicUrl: text("music_url"), // For background music if needed
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const insertProfileSchema = createInsertSchema(profiles).omit({ 
+  id: true, 
+  viewCount: true 
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type Profile = typeof profiles.$inferSelect;
+export type InsertProfile = z.infer<typeof insertProfileSchema>;
+
+export type SocialLink = { platform: string; url: string };

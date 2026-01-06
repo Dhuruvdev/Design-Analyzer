@@ -1,16 +1,65 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
+import { api } from "@shared/routes";
+import { z } from "zod";
+import { insertProfileSchema } from "@shared/schema";
+
+// Import stock images directly from assets for seeding
+// Note: In a real app we would use the actual file paths or URLs
+const BACKGROUND_IMAGE = "/attached_assets/stock_images/anime_style_sunset_l_be35d7f5.jpg";
+const AVATAR_IMAGE = "/attached_assets/stock_images/anime_boy_profile_pi_7eff7798.jpg";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // Seed the profile if it doesn't exist
+  try {
+    const existing = await storage.getProfileByUsername("Navdeep");
+    if (!existing) {
+      console.log("Seeding Navdeep profile...");
+      await storage.createProfile({
+        username: "Navdeep",
+        displayName: "Navdeep",
+        // In frontend, we'll map these to the actual imported assets or public paths
+        // For now, we store the filename/path
+        avatarUrl: "/stock_images/anime_boy_profile_pi_7eff7798.jpg",
+        backgroundUrl: "/stock_images/anime_style_sunset_l_be35d7f5.jpg",
+        customStatus: "User Not found",
+        socialLinks: [
+          { platform: "instagram", url: "#" },
+          { platform: "snapchat", url: "#" },
+          { platform: "pinterest", url: "#" },
+          { platform: "facebook", url: "#" },
+          { platform: "reddit", url: "#" },
+          { platform: "spotify", url: "#" },
+          { platform: "github", url: "#" },
+          { platform: "telegram", url: "#" },
+          { platform: "youtube", url: "#" },
+        ],
+      });
+    }
+  } catch (err) {
+    console.error("Error seeding data:", err);
+  }
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get(api.profiles.getByUsername.path, async (req, res) => {
+    const profile = await storage.getProfileByUsername(req.params.username);
+    if (!profile) {
+      return res.status(404).json({ message: 'Profile not found' });
+    }
+    res.json(profile);
+  });
+
+  app.post(api.profiles.incrementView.path, async (req, res) => {
+    try {
+      const viewCount = await storage.incrementViewCount(req.params.username);
+      res.json({ viewCount });
+    } catch (err) {
+      res.status(404).json({ message: 'Profile not found' });
+    }
+  });
 
   return httpServer;
 }
