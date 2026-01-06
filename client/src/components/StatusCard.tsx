@@ -8,7 +8,7 @@ export function StatusCard() {
   const username = params?.username || "Navdeep";
   const { data: profile } = useProfile(username);
 
-  if (!profile?.customStatus) return null;
+  if (!profile?.customStatus || profile.customStatus === "User Not found") return null;
 
   return (
     <motion.div 

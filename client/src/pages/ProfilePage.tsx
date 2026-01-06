@@ -54,17 +54,16 @@ export default function ProfilePage() {
                   loop 
                   muted 
                   playsInline 
-                  className="w-full h-full object-cover opacity-50"
+                  className="w-full h-full object-cover opacity-80"
                   src={profile.backgroundUrl}
                 />
               ) : (
                 <img 
                   src={profile.backgroundUrl} 
                   alt="Background" 
-                  className="w-full h-full object-cover opacity-50"
+                  className="w-full h-full object-cover opacity-80"
                 />
               )}
-              <div className="absolute inset-0 bg-black/60" />
             </div>
 
             <SoundButton color={profile.usernameColor || "#FCD34D"} musicUrl={profile.musicUrl || undefined} />
