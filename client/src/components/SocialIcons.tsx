@@ -7,7 +7,12 @@ import {
   FaSpotify, 
   FaGithub, 
   FaTelegramPlane, 
-  FaYoutube 
+  FaYoutube,
+  FaTwitter,
+  FaTiktok,
+  FaTwitch,
+  FaLinkedin,
+  FaDiscord
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 
@@ -27,6 +32,11 @@ const iconMap: Record<string, React.ElementType> = {
   github: FaGithub,
   telegram: FaTelegramPlane,
   youtube: FaYoutube,
+  twitter: FaTwitter,
+  tiktok: FaTiktok,
+  twitch: FaTwitch,
+  linkedin: FaLinkedin,
+  discord: FaDiscord,
 };
 
 export function SocialIcons({ links, color = "#FCD34D", design = "pixel" }: SocialLinksProps) {

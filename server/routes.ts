@@ -10,10 +10,13 @@ import { insertProfileSchema, updateProfileSchema } from "@shared/schema";
 const BACKGROUND_IMAGE = "/attached_assets/stock_images/anime_style_sunset_l_be35d7f5.jpg";
 const AVATAR_IMAGE = "/attached_assets/stock_images/anime_boy_profile_pi_7eff7798.jpg";
 
+import { registerObjectStorageRoutes } from "./replit_integrations/object_storage";
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  registerObjectStorageRoutes(app);
   // Seed the profile if it doesn't exist
   try {
     const existing = await storage.getProfileByUsername("Navdeep");
