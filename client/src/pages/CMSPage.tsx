@@ -7,7 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { Loader2, Plus, Trash2, Upload } from "lucide-react";
+import { uploadFile } from "@/lib/storage";
 
 export default function CMSPage() {
   const { data: profile, isLoading } = useProfile("Navdeep");
@@ -15,6 +16,7 @@ export default function CMSPage() {
   const { toast } = useToast();
 
   const [formData, setFormData] = useState<any>(null);
+  const [uploading, setUploading] = useState<string | null>(null);
 
   if (isLoading) {
     return (
@@ -32,6 +34,19 @@ export default function CMSPage() {
     setFormData((prev: any) => ({ ...(prev || profile), [field]: value }));
   };
 
+  const handleFileUpload = async (field: string, file: File) => {
+    setUploading(field);
+    try {
+      const { url } = await uploadFile(file);
+      handleChange(field, url);
+      toast({ title: "File uploaded successfully" });
+    } catch (err) {
+      toast({ title: "Upload failed", variant: "destructive" });
+    } finally {
+      setUploading(null);
+    }
+  };
+
   const handleSave = async () => {
     try {
       await updateProfile.mutateAsync({ 
@@ -44,6 +59,33 @@ export default function CMSPage() {
       toast({ title: "Failed to update profile", variant: "destructive" });
     }
   };
+
+  const FileUploadField = ({ label, field, accept }: { label: string, field: string, accept?: string }) => (
+    <div className="space-y-2">
+      <Label>{label}</Label>
+      <div className="flex gap-2">
+        <Input 
+          value={currentData[field] || ""} 
+          onChange={(e) => handleChange(field, e.target.value)} 
+          className="flex-1"
+        />
+        <div className="relative">
+          <Input 
+            type="file" 
+            className="absolute inset-0 opacity-0 cursor-pointer w-10" 
+            accept={accept}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) handleFileUpload(field, file);
+            }}
+          />
+          <Button variant="outline" size="icon" disabled={uploading === field}>
+            {uploading === field ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-background p-8">
@@ -80,11 +122,13 @@ export default function CMSPage() {
                         <SelectItem value="sans-serif">Sans Serif</SelectItem>
                         <SelectItem value="serif">Serif</SelectItem>
                         <SelectItem value="mono">Monospace</SelectItem>
+                        <SelectItem value="'Bangers', cursive">Bangers</SelectItem>
+                        <SelectItem value="'Press Start 2P', cursive">Pixel</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label>Username Color</Label>
+                    <Label>Theme Color (Text & Icons)</Label>
                     <div className="flex gap-2">
                       <Input 
                         type="color" 
@@ -156,18 +200,11 @@ export default function CMSPage() {
                   <Label>Display Name</Label>
                   <Input value={currentData.displayName} onChange={(e) => handleChange("displayName", e.target.value)} />
                 </div>
-                <div className="space-y-2">
-                  <Label>Avatar URL (supports GIFs)</Label>
-                  <Input value={currentData.avatarUrl} onChange={(e) => handleChange("avatarUrl", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Background URL</Label>
-                  <Input value={currentData.backgroundUrl} onChange={(e) => handleChange("backgroundUrl", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Music URL (Audio)</Label>
-                  <Input value={currentData.musicUrl || ""} onChange={(e) => handleChange("musicUrl", e.target.value)} />
-                </div>
+                
+                <FileUploadField label="Avatar (supports GIFs)" field="avatarUrl" accept="image/*" />
+                <FileUploadField label="Background" field="backgroundUrl" accept="image/*,video/*" />
+                <FileUploadField label="Music (Audio)" field="musicUrl" accept="audio/*" />
+
                 <div className="space-y-2">
                   <Label>Custom Status</Label>
                   <Input value={currentData.customStatus || ""} onChange={(e) => handleChange("customStatus", e.target.value)} />

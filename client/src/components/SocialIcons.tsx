@@ -13,6 +13,8 @@ import { motion } from "framer-motion";
 
 interface SocialLinksProps {
   links: { platform: string; url: string }[];
+  color?: string;
+  design?: string;
 }
 
 const iconMap: Record<string, React.ElementType> = {
@@ -27,7 +29,7 @@ const iconMap: Record<string, React.ElementType> = {
   youtube: FaYoutube,
 };
 
-export function SocialIcons({ links, design = "pixel" }: SocialLinksProps & { design?: string }) {
+export function SocialIcons({ links, color = "#FCD34D", design = "pixel" }: SocialLinksProps) {
   const isPixel = design === "pixel";
   
   return (
@@ -42,7 +44,8 @@ export function SocialIcons({ links, design = "pixel" }: SocialLinksProps & { de
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.1 }}
-            className={`text-[#FCD34D] opacity-30 hover:opacity-100 transition-opacity duration-200 ${
+            style={{ color: color }}
+            className={`opacity-30 hover:opacity-100 transition-opacity duration-200 ${
               design === "minimal" ? "opacity-20" : ""
             }`}
           >

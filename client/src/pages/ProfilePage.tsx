@@ -67,7 +67,7 @@ export default function ProfilePage() {
               <div className="absolute inset-0 bg-black/60" />
             </div>
 
-            <SoundButton />
+            <SoundButton color={profile.usernameColor || "#FCD34D"} musicUrl={profile.musicUrl || undefined} />
 
             {/* Content Container */}
             <div className="relative z-10 w-full max-w-xl flex flex-col items-center">
@@ -93,11 +93,10 @@ export default function ProfilePage() {
                   style={{ 
                     fontFamily: profile.usernameFont || "inherit",
                     color: profile.usernameColor || "#FCD34D",
+                    textShadow: profile.usernameEffect === "glow" ? `0 0 15px ${profile.usernameColor || "#FCD34D"}` : 
+                               profile.usernameEffect === "shadow" ? "0 4px 4px rgba(0,0,0,0.5)" : "none"
                   }}
-                  className={`text-4xl md:text-5xl font-semibold tracking-tight mb-8 ${
-                    profile.usernameEffect === "glow" ? "drop-shadow-[0_0_15px_rgba(252,211,77,0.5)]" : 
-                    profile.usernameEffect === "shadow" ? "drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)]" : ""
-                  }`}
+                  className="text-4xl md:text-5xl font-semibold tracking-tight mb-8"
                 >
                   {profile.displayName}
                 </h2>
@@ -107,7 +106,11 @@ export default function ProfilePage() {
 
                 {/* Social Icons */}
                 <div className="mt-6">
-                  <SocialIcons links={profile.socialLinks} design={profile.socialIconDesign || "pixel"} />
+                  <SocialIcons 
+                    links={profile.socialLinks} 
+                    design={profile.socialIconDesign || "pixel"} 
+                    color={profile.usernameColor || "#FCD34D"}
+                  />
                 </div>
 
               </motion.div>
@@ -116,7 +119,7 @@ export default function ProfilePage() {
             {/* View Count - Bottom Left */}
             <div className="fixed bottom-10 left-10 z-20">
               <div className="flex items-center gap-2 px-2 py-1 opacity-60">
-                <Eye className="w-4 h-4 text-[#FCD34D]" />
+                <Eye className="w-4 h-4" style={{ color: profile.usernameColor || "#FCD34D" }} />
                 <span className="text-sm font-medium text-white/90">{profile.viewCount}</span>
               </div>
             </div>
