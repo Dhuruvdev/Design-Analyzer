@@ -29,7 +29,7 @@ export async function registerRoutes(
         // For now, we store the filename/path
         avatarUrl: "/stock_images/anime_boy_profile_pi_7eff7798.jpg",
         backgroundUrl: "/stock_images/anime_style_sunset_l_be35d7f5.jpg",
-        customStatus: "User Not found",
+        customStatus: "Welcome to my profile",
         socialLinks: [
           { platform: "instagram", url: "#" },
           { platform: "snapchat", url: "#" },
