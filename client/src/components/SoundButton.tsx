@@ -1,6 +1,5 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
 
 export function SoundButton() {
   const [isMuted, setIsMuted] = useState(true);
@@ -26,13 +25,11 @@ export function SoundButton() {
   };
 
   return (
-    <motion.button
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
+    <button
       onClick={toggleSound}
-      className="fixed top-6 left-6 z-20 p-3 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-[#FCD34D] hover:bg-white/20 transition-all duration-300 shadow-xl"
+      className="fixed top-8 left-8 z-20 p-4 rounded-2xl bg-white/5 border border-white/10 text-[#FCD34D] backdrop-blur-md hover:bg-white/10 transition-colors shadow-xl"
     >
       {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
-    </motion.button>
+    </button>
   );
 }
