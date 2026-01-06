@@ -29,7 +29,7 @@ const iconMap: Record<string, React.ElementType> = {
 
 export function SocialIcons({ links }: SocialLinksProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-x-6 gap-y-4 mt-8 w-full max-w-[280px]">
+    <div className="flex flex-wrap justify-center gap-x-6 gap-y-4 mt-8 w-full max-w-[320px]">
       {links.map((link, index) => {
         const Icon = iconMap[link.platform.toLowerCase()] || FaGithub;
         

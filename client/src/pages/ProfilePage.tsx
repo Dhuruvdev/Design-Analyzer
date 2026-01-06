@@ -68,7 +68,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Display Name */}
-                <h2 className="text-4xl md:text-5xl font-semibold text-[#FCD34D]/80 tracking-tight mb-2">
+                <h2 className="text-4xl md:text-5xl font-semibold text-[#FCD34D] tracking-tight mb-8 drop-shadow-[0_0_15px_rgba(252,211,77,0.5)]">
                   {profile.displayName}
                 </h2>
 
@@ -76,7 +76,9 @@ export default function ProfilePage() {
                 <StatusCard />
 
                 {/* Social Icons */}
-                <SocialIcons links={profile.socialLinks} />
+                <div className="mt-6">
+                  <SocialIcons links={profile.socialLinks} />
+                </div>
 
               </motion.div>
             </div>

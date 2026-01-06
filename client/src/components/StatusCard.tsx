@@ -15,9 +15,6 @@ export function StatusCard() {
             <h3 className="text-xl font-medium text-[#FCD34D]/70 tracking-tight leading-tight">
               User Not found
             </h3>
-            <p className="text-[11px] text-white/20 font-medium mt-0.5">
-              Join <span className="text-[#FCD34D]/40">discord.gg/guns</span> to display your status
-            </p>
           </div>
         </div>
       </div>
