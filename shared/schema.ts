@@ -13,12 +13,11 @@ export const profiles = pgTable("profiles", {
   customStatus: text("custom_status"),
   musicUrl: text("music_url"),
   bio: text("bio"),
-  // New CMS fields
   usernameFont: text("username_font").default("sans-serif"),
   usernameColor: text("username_color").default("#FCD34D"),
   usernameEffect: text("username_effect").default("glow"),
-  backgroundType: text("background_type").default("image"), // "image", "video", "gif"
-  socialIconDesign: text("social_icon_design").default("pixel"), // "pixel", "standard", "minimal"
+  backgroundType: text("background_type").default("image"),
+  socialIconDesign: text("social_icon_design").default("pixel"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

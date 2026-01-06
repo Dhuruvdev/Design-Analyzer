@@ -3,7 +3,7 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { insertProfileSchema } from "@shared/schema";
+import { insertProfileSchema, updateProfileSchema } from "@shared/schema";
 
 // Import stock images directly from assets for seeding
 // Note: In a real app we would use the actual file paths or URLs
@@ -58,6 +58,16 @@ export async function registerRoutes(
       res.json({ viewCount });
     } catch (err) {
       res.status(404).json({ message: 'Profile not found' });
+    }
+  });
+
+  app.patch("/api/profiles/:username", async (req, res) => {
+    try {
+      const updates = updateProfileSchema.parse(req.body);
+      const profile = await storage.updateProfile(req.params.username, updates);
+      res.json(profile);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Update failed" });
     }
   });
 
