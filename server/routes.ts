@@ -64,7 +64,7 @@ export async function registerRoutes(
   app.patch("/api/profiles/:username", async (req, res) => {
     try {
       const updates = updateProfileSchema.parse(req.body);
-      const profile = await storage.updateProfile(req.params.username, updates);
+      const profile = await storage.updateProfile(req.params.username, updates as any);
       res.json(profile);
     } catch (err) {
       res.status(400).json({ message: err instanceof Error ? err.message : "Update failed" });

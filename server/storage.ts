@@ -36,7 +36,7 @@ export class DatabaseStorage implements IStorage {
       .where(eq(profiles.username, username))
       .returning();
     if (!profile) throw new Error("Profile not found");
-    return profile;
+    return profile as Profile;
   }
 }
 

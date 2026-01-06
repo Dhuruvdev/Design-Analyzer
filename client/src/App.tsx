@@ -4,11 +4,15 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ProfilePage from "@/pages/ProfilePage";
+import CMSPage from "@/pages/CMSPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
+      {/* CMS Route */}
+      <Route path="/cms" component={CMSPage} />
+      
       {/* Main Profile Route */}
       <Route path="/:username" component={ProfilePage} />
       

@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, buildUrl } from "@shared/routes";
+import { UpdateProfile } from "@shared/schema";
 
 // Hook to fetch profile by username
 export function useProfile(username: string) {
@@ -52,6 +53,27 @@ export function useIncrementView() {
       return api.profiles.incrementView.responses[200].parse(await res.json());
     },
     onSuccess: (_, username) => {
+      queryClient.invalidateQueries({ queryKey: [api.profiles.getByUsername.path, username] });
+    },
+  });
+}
+
+// Hook to update profile
+export function useUpdateProfile() {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async ({ username, updates }: { username: string; updates: UpdateProfile }) => {
+      const res = await fetch(`/api/profiles/${username}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updates),
+      });
+      
+      if (!res.ok) throw new Error("Failed to update profile");
+      return await res.json();
+    },
+    onSuccess: (_, { username }) => {
       queryClient.invalidateQueries({ queryKey: [api.profiles.getByUsername.path, username] });
     },
   });

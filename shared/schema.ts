@@ -21,7 +21,12 @@ export const profiles = pgTable("profiles", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertProfileSchema = createInsertSchema(profiles).omit({ 
+export const insertProfileSchema = createInsertSchema(profiles, {
+  socialLinks: z.array(z.object({
+    platform: z.string(),
+    url: z.string()
+  }))
+}).omit({ 
   id: true, 
   viewCount: true,
   createdAt: true
