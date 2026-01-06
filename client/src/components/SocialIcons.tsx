@@ -29,7 +29,7 @@ const iconMap: Record<string, React.ElementType> = {
 
 export function SocialIcons({ links }: SocialLinksProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-6 mt-8">
+    <div className="grid grid-cols-6 gap-x-8 gap-y-4 mt-12 max-w-xs mx-auto justify-items-center">
       {links.map((link, index) => {
         const Icon = iconMap[link.platform.toLowerCase()] || FaGithub;
         
@@ -39,17 +39,12 @@ export function SocialIcons({ links }: SocialLinksProps) {
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 + (index * 0.1) }}
             whileHover={{ 
-              scale: 1.2, 
-              filter: "brightness(1.5)",
-              y: -4 
+              scale: 1.15,
             }}
-            className="text-[#FCD34D] hover:text-[#FFEBA0] transition-colors duration-300"
+            className="text-[#FCD34D] opacity-40 hover:opacity-100 transition-opacity duration-200"
           >
-            <Icon className="w-6 h-6 drop-shadow-[0_0_8px_rgba(252,211,77,0.5)]" />
+            <Icon className="w-8 h-8" />
           </motion.a>
         );
       })}
