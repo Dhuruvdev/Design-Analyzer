@@ -68,7 +68,7 @@ export default function ProfilePage() {
               ) : null}
             </div>
 
-            {profile.musicUrl && (
+            {profile.musicUrl !== undefined && profile.musicUrl !== null && profile.musicUrl !== "" && (
               <SoundButton color={profile.usernameColor || "#FCD34D"} musicUrl={profile.musicUrl} />
             )}
 
