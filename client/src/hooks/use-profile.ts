@@ -1,10 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, buildUrl } from "@shared/routes";
-import { UpdateProfile } from "@shared/schema";
+import { UpdateProfile, Profile } from "@shared/schema";
 
 // Hook to fetch profile by username
 export function useProfile(username: string) {
-  return useQuery({
+  return useQuery<Profile | null>({
     queryKey: [api.profiles.getByUsername.path, username],
     queryFn: async () => {
       const url = buildUrl(api.profiles.getByUsername.path, { username });
@@ -13,7 +13,7 @@ export function useProfile(username: string) {
       if (res.status === 404) return null;
       if (!res.ok) throw new Error("Failed to fetch profile");
       
-      return api.profiles.getByUsername.responses[200].parse(await res.json());
+      return api.profiles.getByUsername.responses[200].parse(await res.json()) as Profile;
     },
     // Default data for the specific "Navdeep" user if API is empty/not ready
     initialData: username === "Navdeep" ? {
@@ -35,8 +35,15 @@ export function useProfile(username: string) {
       ],
       viewCount: 8,
       customStatus: "User Not found",
-      musicUrl: "", // Optional
-    } : undefined
+      musicUrl: "",
+      bio: null,
+      usernameFont: "sans-serif",
+      usernameColor: "#FCD34D",
+      usernameEffect: "glow",
+      backgroundType: "image",
+      socialIconDesign: "pixel",
+      createdAt: new Date(),
+    } as Profile : undefined
   });
 }
 

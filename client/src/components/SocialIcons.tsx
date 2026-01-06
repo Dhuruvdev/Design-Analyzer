@@ -27,9 +27,11 @@ const iconMap: Record<string, React.ElementType> = {
   youtube: FaYoutube,
 };
 
-export function SocialIcons({ links }: SocialLinksProps) {
+export function SocialIcons({ links, design = "pixel" }: SocialLinksProps & { design?: string }) {
+  const isPixel = design === "pixel";
+  
   return (
-    <div className="flex flex-wrap justify-center gap-x-6 gap-y-4 mt-8 w-full max-w-[320px]">
+    <div className={`flex flex-wrap justify-center gap-x-6 gap-y-4 mt-8 w-full max-w-[320px] ${isPixel ? "font-mono" : ""}`}>
       {links.map((link, index) => {
         const Icon = iconMap[link.platform.toLowerCase()] || FaGithub;
         
@@ -40,7 +42,9 @@ export function SocialIcons({ links }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.1 }}
-            className="text-[#FCD34D] opacity-30 hover:opacity-100 transition-opacity duration-200"
+            className={`text-[#FCD34D] opacity-30 hover:opacity-100 transition-opacity duration-200 ${
+              design === "minimal" ? "opacity-20" : ""
+            }`}
           >
             <Icon className="w-7 h-7" />
           </motion.a>

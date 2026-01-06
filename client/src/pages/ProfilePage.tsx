@@ -46,6 +46,27 @@ export default function ProfilePage() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-center text-center p-6"
           >
+            {/* Background Layer */}
+            <div className="fixed inset-0 z-0 bg-black">
+              {profile.backgroundType === "video" || profile.backgroundType === "gif" ? (
+                <video 
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline 
+                  className="w-full h-full object-cover opacity-50"
+                  src={profile.backgroundUrl}
+                />
+              ) : (
+                <img 
+                  src={profile.backgroundUrl} 
+                  alt="Background" 
+                  className="w-full h-full object-cover opacity-50"
+                />
+              )}
+              <div className="absolute inset-0 bg-black/60" />
+            </div>
+
             <SoundButton />
 
             {/* Content Container */}
@@ -63,12 +84,21 @@ export default function ProfilePage() {
                   <img 
                     src={profile.avatarUrl} 
                     alt={profile.displayName} 
-                    className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover shadow-2xl"
+                    className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover shadow-2xl border-2 border-white/10"
                   />
                 </div>
 
                 {/* Display Name */}
-                <h2 className="text-4xl md:text-5xl font-semibold text-[#FCD34D] tracking-tight mb-8 drop-shadow-[0_0_15px_rgba(252,211,77,0.5)]">
+                <h2 
+                  style={{ 
+                    fontFamily: profile.usernameFont || "inherit",
+                    color: profile.usernameColor || "#FCD34D",
+                  }}
+                  className={`text-4xl md:text-5xl font-semibold tracking-tight mb-8 ${
+                    profile.usernameEffect === "glow" ? "drop-shadow-[0_0_15px_rgba(252,211,77,0.5)]" : 
+                    profile.usernameEffect === "shadow" ? "drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)]" : ""
+                  }`}
+                >
                   {profile.displayName}
                 </h2>
 
@@ -77,7 +107,7 @@ export default function ProfilePage() {
 
                 {/* Social Icons */}
                 <div className="mt-6">
-                  <SocialIcons links={profile.socialLinks} />
+                  <SocialIcons links={profile.socialLinks} design={profile.socialIconDesign || "pixel"} />
                 </div>
 
               </motion.div>

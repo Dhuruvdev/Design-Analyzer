@@ -88,7 +88,7 @@ export default function CMSPage() {
                     <div className="flex gap-2">
                       <Input 
                         type="color" 
-                        className="w-12 p-1 h-10" 
+                        className="w-12 p-1 h-10 bg-transparent border-none" 
                         value={currentData.usernameColor} 
                         onChange={(e) => handleChange("usernameColor", e.target.value)} 
                       />
