@@ -6,6 +6,7 @@ export interface IStorage {
   getProfileByUsername(username: string): Promise<Profile | undefined>;
   createProfile(profile: InsertProfile): Promise<Profile>;
   incrementViewCount(username: string): Promise<number>;
+  updateProfile(username: string, updates: Partial<Profile>): Promise<Profile>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -26,6 +27,16 @@ export class DatabaseStorage implements IStorage {
       .where(eq(profiles.username, username))
       .returning({ viewCount: profiles.viewCount });
     return profile?.viewCount || 0;
+  }
+
+  async updateProfile(username: string, updates: Partial<Profile>): Promise<Profile> {
+    const [profile] = await db
+      .update(profiles)
+      .set(updates)
+      .where(eq(profiles.username, username))
+      .returning();
+    if (!profile) throw new Error("Profile not found");
+    return profile;
   }
 }
 
