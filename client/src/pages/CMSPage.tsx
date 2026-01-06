@@ -39,24 +39,34 @@ export default function CMSPage() {
     try {
       const { url } = await uploadFile(file);
       handleChange(field, url);
-      toast({ title: "File uploaded successfully" });
-    } catch (err) {
-      toast({ title: "Upload failed", variant: "destructive" });
+      toast({ title: "Upload successful" });
+    } catch (error) {
+      toast({ 
+        title: "Upload failed", 
+        description: error instanceof Error ? error.message : "Internal error",
+        variant: "destructive" 
+      });
     } finally {
       setUploading(null);
     }
   };
 
-  const handleSave = async () => {
+  const saveChanges = async () => {
+    if (!formData) return;
+    
     try {
       await updateProfile.mutateAsync({ 
         username: profile.username, 
         updates: formData 
       });
-      toast({ title: "Profile updated successfully" });
+      toast({ title: "Profile updated" });
       setFormData(null);
-    } catch (err) {
-      toast({ title: "Failed to update profile", variant: "destructive" });
+    } catch (error) {
+      toast({ 
+        title: "Save failed", 
+        description: "Please try again later",
+        variant: "destructive" 
+      });
     }
   };
 
@@ -91,10 +101,13 @@ export default function CMSPage() {
     <div className="min-h-screen bg-background p-8">
       <div className="max-w-4xl mx-auto space-y-8">
         <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold">Profile CMS</h1>
-          <Button onClick={handleSave} disabled={!formData || updateProfile.isPending}>
-            {updateProfile.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-            Save Changes
+          <h1 className="text-3xl font-bold">Manage Profile</h1>
+          <Button onClick={saveChanges} disabled={!formData || updateProfile.isPending}>
+            {updateProfile.isPending ? (
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+            ) : (
+              "Save Changes"
+            )}
           </Button>
         </div>
 

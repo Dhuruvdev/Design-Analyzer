@@ -30,13 +30,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateProfile(username: string, updates: Partial<Profile>): Promise<Profile> {
-    const [profile] = await db
+    const [updated] = await db
       .update(profiles)
       .set(updates)
       .where(eq(profiles.username, username))
       .returning();
-    if (!profile) throw new Error("Profile not found");
-    return profile as Profile;
+      
+    if (!updated) {
+      throw new Error(`Profile ${username} not found`);
+    }
+    
+    return updated as Profile;
   }
 }
 

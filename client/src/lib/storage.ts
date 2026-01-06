@@ -10,14 +10,17 @@ interface UploadResponse {
   metadata: UploadMetadata;
 }
 
-// Helper for CMS file uploads using Replit Object Storage
+/**
+ * Helper for CMS file uploads using Replit Object Storage.
+ * Implements a two-step presigned URL flow:
+ * 1. Request presigned URL with metadata
+ * 2. Upload file directly to the storage provider
+ */
 export async function uploadFile(file: File): Promise<{ url: string }> {
-  // Step 1: Request presigned URL (send metadata as JSON)
+  // Step 1: Request presigned URL
   const response = await fetch("/api/uploads/request-url", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       name: file.name,
       size: file.size,
@@ -32,19 +35,16 @@ export async function uploadFile(file: File): Promise<{ url: string }> {
 
   const { uploadURL, objectPath } = await response.json();
 
-  // Step 2: Upload file directly to presigned URL
+  // Step 2: Upload file directly
   const uploadRes = await fetch(uploadURL, {
     method: "PUT",
     body: file,
-    headers: {
-      "Content-Type": file.type || "application/octet-stream",
-    },
+    headers: { "Content-Type": file.type || "application/octet-stream" },
   });
 
   if (!uploadRes.ok) {
-    throw new Error("Failed to upload file to storage");
+    throw new Error("Storage provider upload failed");
   }
 
-  // The object path is served via /objects/:path route
   return { url: objectPath };
 }
