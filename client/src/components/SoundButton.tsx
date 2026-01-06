@@ -11,8 +11,8 @@ export function SoundButton({ color = "#FCD34D", musicUrl }: SoundButtonProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const url = musicUrl || "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
-    audioRef.current = new Audio(url);
+    if (!musicUrl) return;
+    audioRef.current = new Audio(musicUrl);
     audioRef.current.loop = true;
     return () => {
       audioRef.current?.pause();

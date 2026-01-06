@@ -25,22 +25,11 @@ export async function registerRoutes(
       await storage.createProfile({
         username: "Navdeep",
         displayName: "Navdeep",
-        // In frontend, we'll map these to the actual imported assets or public paths
-        // For now, we store the filename/path
-        avatarUrl: "/stock_images/anime_boy_profile_pi_7eff7798.jpg",
-        backgroundUrl: "/stock_images/anime_style_sunset_l_be35d7f5.jpg",
-        customStatus: "Welcome to my profile",
-        socialLinks: [
-          { platform: "instagram", url: "#" },
-          { platform: "snapchat", url: "#" },
-          { platform: "pinterest", url: "#" },
-          { platform: "facebook", url: "#" },
-          { platform: "reddit", url: "#" },
-          { platform: "spotify", url: "#" },
-          { platform: "github", url: "#" },
-          { platform: "telegram", url: "#" },
-          { platform: "youtube", url: "#" },
-        ],
+        avatarUrl: "",
+        backgroundUrl: "",
+        musicUrl: "",
+        customStatus: "",
+        socialLinks: [],
       });
     }
   } catch (err) {

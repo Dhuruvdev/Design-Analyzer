@@ -48,25 +48,29 @@ export default function ProfilePage() {
           >
             {/* Background Layer */}
             <div className="fixed inset-0 z-0 bg-black">
-              {profile.backgroundType === "video" || profile.backgroundType === "gif" ? (
-                <video 
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline 
-                  className="w-full h-full object-cover opacity-80"
-                  src={profile.backgroundUrl}
-                />
-              ) : (
-                <img 
-                  src={profile.backgroundUrl} 
-                  alt="Background" 
-                  className="w-full h-full object-cover opacity-80"
-                />
-              )}
+              {profile.backgroundUrl ? (
+                profile.backgroundType === "video" || profile.backgroundType === "gif" ? (
+                  <video 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="w-full h-full object-cover opacity-80"
+                    src={profile.backgroundUrl}
+                  />
+                ) : (
+                  <img 
+                    src={profile.backgroundUrl} 
+                    alt="Background" 
+                    className="w-full h-full object-cover opacity-80"
+                  />
+                )
+              ) : null}
             </div>
 
-            <SoundButton color={profile.usernameColor || "#FCD34D"} musicUrl={profile.musicUrl || undefined} />
+            {profile.musicUrl && (
+              <SoundButton color={profile.usernameColor || "#FCD34D"} musicUrl={profile.musicUrl} />
+            )}
 
             {/* Content Container */}
             <div className="relative z-10 w-full max-w-xl flex flex-col items-center">
@@ -79,13 +83,15 @@ export default function ProfilePage() {
                 className="flex flex-col items-center w-full"
               >
                 {/* Profile Picture */}
-                <div className="relative mb-4">
-                  <img 
-                    src={profile.avatarUrl} 
-                    alt={profile.displayName} 
-                    className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover shadow-2xl border-2 border-white/10"
-                  />
-                </div>
+                {profile.avatarUrl && (
+                  <div className="relative mb-4">
+                    <img 
+                      src={profile.avatarUrl} 
+                      alt={profile.displayName} 
+                      className="w-32 h-32 md:w-36 md:h-36 rounded-full object-cover shadow-2xl border-2 border-white/10"
+                    />
+                  </div>
+                )}
 
                 {/* Display Name */}
                 <h2 
