@@ -20,21 +20,11 @@ export function useProfile(username: string) {
       id: 1,
       username: "Navdeep",
       displayName: "Navdeep",
-      avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop", // Stock avatar
-      backgroundUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2568&auto=format&fit=crop", // Sunset anime style
-      socialLinks: [
-        { platform: "instagram", url: "#" },
-        { platform: "snapchat", url: "#" },
-        { platform: "pinterest", url: "#" },
-        { platform: "facebook", url: "#" },
-        { platform: "reddit", url: "#" },
-        { platform: "spotify", url: "#" },
-        { platform: "github", url: "#" },
-        { platform: "telegram", url: "#" },
-        { platform: "youtube", url: "#" },
-      ],
-      viewCount: 8,
-      customStatus: "User Not found",
+      avatarUrl: "", // Clear hardcoded Unsplash
+      backgroundUrl: "", // Clear hardcoded Unsplash
+      socialLinks: [],
+      viewCount: 0,
+      customStatus: "",
       musicUrl: "",
       bio: null,
       usernameFont: "sans-serif",

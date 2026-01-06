@@ -7,8 +7,8 @@ import { insertProfileSchema, updateProfileSchema } from "@shared/schema";
 
 // Import stock images directly from assets for seeding
 // Note: In a real app we would use the actual file paths or URLs
-const BACKGROUND_IMAGE = "/attached_assets/stock_images/anime_style_sunset_l_be35d7f5.jpg";
-const AVATAR_IMAGE = "/attached_assets/stock_images/anime_boy_profile_pi_7eff7798.jpg";
+const BACKGROUND_IMAGE = "";
+const AVATAR_IMAGE = "";
 
 import { registerObjectStorageRoutes } from "./replit_integrations/object_storage";
 
